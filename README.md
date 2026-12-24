@@ -10,6 +10,17 @@ Users can register, log in, and perform CRUD (Create, Read, Update, Delete) oper
 
 The application is containerized using Docker Compose, making it easier to set up and run the entire system.
 
+## Demo Video
+
+Watch the application demonstration:
+
+[Equipment Tracker - Demo Video](## Demo Video
+
+Watch the application demonstration:
+
+[Equipment Tracker - Demo Video](https://drive.google.com/file/d/1sRmxawS09R_uKNVGWOcyUeo_tXd4Z8s_/view?usp=sharing)
+)
+
 ## Features
 
 ### Authentication and Security
