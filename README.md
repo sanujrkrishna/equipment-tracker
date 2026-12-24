@@ -14,12 +14,12 @@ The application is containerized using Docker Compose, making it easier to set u
 
 Watch the application demonstration:
 
-[Equipment Tracker - Demo Video](## Demo Video
+[Equipment Tracker - Demo Video]
 
 Watch the application demonstration:
 
 [Equipment Tracker - Demo Video](https://drive.google.com/file/d/1sRmxawS09R_uKNVGWOcyUeo_tXd4Z8s_/view?usp=sharing)
-)
+
 
 ## Features
 
