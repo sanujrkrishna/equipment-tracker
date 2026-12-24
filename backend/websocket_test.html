@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Equipment WebSocket Test</title>
+</head>
+<body>
+
+    <h2>Equipment Tracker - Live Updates</h2>
+
+    <p id="connection">Connecting...</p>
+
+    <h3>Received Updates:</h3>
+    <ul id="updates"></ul>
+
+    <script>
+        const socket = new WebSocket("ws://127.0.0.1:8000/ws");
+
+        const connection = document.getElementById("connection");
+        const updates = document.getElementById("updates");
+
+        socket.onopen = function() {
+            connection.innerText = "Connected to server";
+        };
+
+        socket.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+
+            const item = document.createElement("li");
+            item.innerText = JSON.stringify(data);
+
+            updates.appendChild(item);
+        };
+
+        socket.onclose = function() {
+            connection.innerText = "Disconnected";
+        };
+    </script>
+
+</body>
+</html>
