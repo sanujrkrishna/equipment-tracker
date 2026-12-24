@@ -1,24 +1,53 @@
 # Equipment Tracker
 
-A full-stack web application for managing equipment inventory with secure user authentication, real-time updates, and persistent database storage.
+A full-stack equipment inventory management application built with **React, FastAPI, and PostgreSQL**, featuring JWT authentication, real-time updates using WebSockets, and Docker-based deployment.
 
 ## Overview
 
-Equipment Tracker allows users to manage their equipment records through a clean and responsive dashboard. Each user has access only to their own equipment data, and changes are synchronized across multiple browser sessions using WebSockets.
+Equipment Tracker is a web application that allows users to manage their equipment inventory through a clean, responsive dashboard.
+
+Users can register, log in, and perform CRUD (Create, Read, Update, Delete) operations on their equipment records. Each user's data is securely isolated, and changes are synchronized across multiple browser sessions in real time using WebSockets.
+
+The application is containerized using Docker Compose, making it easier to set up and run the entire system.
 
 ## Features
 
-- **User Authentication:** Secure registration and login using JWT authentication.
-- **Equipment Management:** Create, view, update, and delete equipment records.
-- **User Data Isolation:** Users can access only their own equipment.
-- **Real-Time Updates:** WebSockets synchronize equipment changes across browser sessions.
-- **Dashboard:** Summary cards showing equipment statistics.
-- **Input Validation:** Validates equipment details and registration data.
-- **Database Persistence:** Stores user and equipment information in PostgreSQL.
-- **Loading Indicators:** Provides feedback during API operations.
-- **Toast Notifications:** Displays success and error messages.
-- **Responsive Design:** Works across desktop, tablet, and mobile screens.
-- **Docker Support:** Runs the application using Docker Compose.
+### Authentication and Security
+- User registration and login.
+- JWT-based authentication.
+- Password hashing before database storage.
+- Protected API endpoints.
+- User-level data isolation.
+- Secure access to individual equipment records.
+
+### Equipment Management
+- Add new equipment records.
+- View equipment records in a dashboard.
+- Update existing equipment details.
+- Delete equipment records.
+- Manage equipment status.
+- Persistent storage using PostgreSQL.
+
+### Real-Time Communication
+- WebSocket-based real-time updates.
+- Synchronizes equipment changes across multiple browser sessions.
+- Updates connected sessions when equipment is added, modified, or deleted.
+- User-specific WebSocket communication.
+
+### Dashboard and User Experience
+- Clean and responsive dashboard interface.
+- Equipment statistics and summary cards.
+- Loading indicators during API operations.
+- Toast notifications for success and error messages.
+- Form validation.
+- Responsive layout for desktop, tablet, and mobile devices.
+
+### Development and Deployment
+- RESTful API architecture.
+- SQLAlchemy ORM for database operations.
+- Dockerfiles for frontend and backend.
+- Docker Compose for running the complete application.
+- Environment variables for configuration.
 
 ## Tech Stack
 
@@ -29,27 +58,43 @@ Equipment Tracker allows users to manage their equipment records through a clean
 | Database | PostgreSQL |
 | ORM | SQLAlchemy |
 | Authentication | JWT |
-| Real-time Communication | WebSockets |
+| Password Security | Password Hashing |
+| API Architecture | REST API |
+| Real-Time Communication | WebSockets |
 | Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
 
-## Architecture
+## System Architecture
 
 ```text
-                User
-                 |
-                 v
-          React Frontend
-                 |
-          REST API / WebSocket
-                 |
-                 v
-           FastAPI Backend
-                 |
-          SQLAlchemy ORM
-                 |
-                 v
-             PostgreSQL
+                  User
+                   |
+                   v
+            React Frontend
+                   |
+           REST API / WebSocket
+                   |
+                   v
+             FastAPI Backend
+                   |
+          Authentication / Routes
+                   |
+                   v
+             SQLAlchemy ORM
+                   |
+                   v
+              PostgreSQL
 ```
+
+### Application Workflow
+
+1. A user registers or logs in through the React frontend.
+2. The FastAPI backend validates credentials and provides a JWT token.
+3. The frontend uses the token to access protected API endpoints.
+4. FastAPI processes equipment operations.
+5. SQLAlchemy communicates with PostgreSQL to store and retrieve records.
+6. WebSockets broadcast relevant equipment changes to the user's connected sessions.
+7. The dashboard updates to reflect the latest equipment information.
 
 ## Project Structure
 
@@ -86,27 +131,35 @@ equipment-tracker/
 
 ### Prerequisites
 
-Install the following:
+- [Git](https://git-scm.com/)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
-- Docker Desktop
-- Git
+Ensure Docker Desktop is running before starting the application.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sanujrkrishna/equipment-tracker.git
 cd equipment-tracker
 ```
 
-### 2. Configure environment variables
+### 2. Configure Environment Variables
 
-Create a `.env` file using the example:
+Create a `.env` file using the example.
 
-```bash
-copy .env.example .env
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-Update the `.env` file with your own credentials:
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+```
+
+Update `.env` with your configuration:
 
 ```env
 POSTGRES_USER=postgres
@@ -115,27 +168,51 @@ POSTGRES_DB=equipment_db
 SECRET_KEY=your_long_random_secret
 ```
 
-Use strong, unique values for your database password and secret key. Never commit your `.env` file.
+Use strong, unique values for your database password and secret key.
 
-### 3. Start the application
+**Important:** Never commit your `.env` file or expose real credentials on GitHub.
 
-Run:
+### 3. Build and Start the Application
+
+Run the following command from the project root:
 
 ```bash
 docker compose up -d --build
 ```
 
-Docker Compose will start the frontend, backend, and PostgreSQL database.
+Docker Compose starts the frontend, backend, and PostgreSQL database.
 
-### 4. Access the application
+To view container logs:
+
+```bash
+docker compose logs -f
+```
+
+### 4. Access the Application
 
 | Service | URL |
 |---|---|
-| Frontend | http://localhost:5173 |
+| Frontend Application | http://localhost:5173 |
 | Backend API | http://localhost:8000 |
-| Swagger API Docs | http://localhost:8000/docs |
+| Swagger API Documentation | http://localhost:8000/docs |
 
 Register a new account and log in to start managing equipment.
+
+### 5. Stop the Application
+
+```bash
+docker compose down
+```
+
+This stops and removes the containers while preserving the database volume.
+
+To stop the application and delete its persisted database volume:
+
+```bash
+docker compose down -v
+```
+
+**Warning:** This second command permanently deletes the database volume and its stored data.
 
 ## API Endpoints
 
@@ -144,46 +221,48 @@ Register a new account and log in to start managing equipment.
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/auth/register` | Register a new user |
-| POST | `/auth/login` | Authenticate and receive JWT |
+| POST | `/auth/login` | Authenticate and receive a JWT token |
 
-### Equipment
+### Equipment Management
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/equipment` | Retrieve user's equipment |
-| POST | `/equipment` | Add equipment |
-| PUT | `/equipment/{equipment_id}` | Update equipment |
-| DELETE | `/equipment/{equipment_id}` | Delete equipment |
+| GET | `/equipment` | Retrieve the authenticated user's equipment |
+| POST | `/equipment` | Add new equipment |
+| PUT | `/equipment/{equipment_id}` | Update equipment details |
+| DELETE | `/equipment/{equipment_id}` | Delete an equipment record |
 
 ### WebSocket
 
-The application uses an authenticated WebSocket connection to broadcast equipment changes to the relevant user's active sessions.
+The application uses authenticated WebSocket connections to synchronize equipment changes across the relevant user's active browser sessions.
+
+## Database Design
+
+The application uses PostgreSQL for persistent storage.
+
+- User records store authentication-related information.
+- Equipment records store equipment details and are associated with their respective users.
+- SQLAlchemy ORM handles database interactions.
+- User-level access restrictions help prevent unauthorized access to other users' equipment.
 
 ## Security
 
-- Passwords are hashed before database storage.
-- JWT tokens protect authenticated API endpoints.
-- Equipment records are associated with individual users.
-- Database queries enforce user-level access.
-- Environment variables are used for sensitive configuration.
-- Database backups and secret files are excluded from version control.
+- Password hashing before storing passwords.
+- JWT-based authentication for protected routes.
+- Authentication checks for equipment operations.
+- User-level ownership validation for equipment records.
+- Environment variables for sensitive configuration.
+- Exclusion of environment files, database backups, and generated files from version control.
 
 ## Future Improvements
 
-- Automated backend and frontend tests.
+- Automated frontend and backend testing.
+- Equipment search, sorting, and filtering.
 - Role-based access control.
-- Equipment search and filtering.
-- Deployment to a cloud platform.
-- Database migration management.
-
-## Author
-
-**Sanuj R Krishna**
-
-MCA Student | Aspiring Software Development Engineer
-
-GitHub: https://github.com/sanujrkrishna
+- Database migration management using Alembic.
+- Cloud deployment.
+- Improved monitoring and logging.
 
 ---
 
-Built as a full-stack development project to explore backend APIs, database management, authentication, real-time communication, and containerization.
+*Built as a full-stack development project to explore REST API development, database management, authentication, real-time communication, and containerization.*
